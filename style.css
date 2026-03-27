@@ -1,0 +1,936 @@
+:root {
+    --sky:#A0C4FF;
+    --g:#7B9E68;
+    --gd:#5A7E4A;
+    --al:#E2E8F0;
+    --am:#94A3B8;
+    --ad:#475569;
+    --v:#0F172A;
+    --blue:#3B82F6;
+    --red:#EF4444;
+    --blade:#F8FAFC;
+    --guard:#EAB308;
+    --hilt:#78350F;
+    --shad:rgba(0,0,0,0.2);
+}
+* {
+    box-sizing:border-box;
+}
+body {
+    margin:0;
+    padding:0;
+    background:var(--sky);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+    font-family:sans-serif;
+}
+.scene {
+    position:relative;
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+.scene:hover *,.scene:hover {
+    animation-play-state:paused!important;
+}
+.g-c {
+    position:absolute;
+    bottom:0;
+    left:-20vw;
+    width:140vw;
+    height:35vh;
+    background:linear-gradient(to bottom,var(--g),var(--gd));
+    z-index:0;
+}
+.cloud {
+    position:absolute;
+    background:rgba(255,255,255,0.6);
+    border-radius:50px;
+    z-index:0;
+}
+.c1 {
+    top:15vh;
+    left:-250px;
+    width:120px;
+    height:40px;
+    animation:drift 45s linear infinite;
+}
+.c1::before {
+    content:'';
+    position:absolute;
+    top:-20px;
+    left:20px;
+    width:60px;
+    height:60px;
+    background:inherit;
+    border-radius:50%;
+}
+.c1::after {
+    content:'';
+    position:absolute;
+    top:-10px;
+    right:20px;
+    width:40px;
+    height:40px;
+    background:inherit;
+    border-radius:50%;
+}
+.c2 {
+    top:10vh;
+    left:-250px;
+    width:150px;
+    height:50px;
+    animation:drift 65s linear infinite;
+    animation-delay:-30s;
+}
+.c2::before {
+    content:'';
+    position:absolute;
+    top:-25px;
+    left:25px;
+    width:70px;
+    height:70px;
+    background:inherit;
+    border-radius:50%;
+}
+.c2::after {
+    content:'';
+    position:absolute;
+    top:-15px;
+    left:80px;
+    width:60px;
+    height:60px;
+    background:inherit;
+    border-radius:50%;
+}
+@keyframes drift {
+    from {
+        left:-250px;
+    }
+    to {
+        left:120vw;
+    }
+}
+.cas {
+    position:absolute;
+    bottom:35vh;
+    left:50%;
+    transform:translateX(-50%);
+    width:320px;
+    height:160px;
+    z-index:0;
+    opacity:0.5;
+    transform-origin:center bottom;
+}
+.cas .wall {
+    position:absolute;
+    bottom:0;
+    left:60px;
+    width:200px;
+    height:100px;
+    background:var(--am);
+}
+.cas .tow {
+    position:absolute;
+    bottom:0;
+    width:60px;
+    height:160px;
+    background:var(--ad);
+}
+.cas .tow.l {
+    left:0;
+}
+.cas .tow.r {
+    right:0;
+}
+.cren {
+    position:absolute;
+    top:-15px;
+    width:100%;
+    height:15px;
+    background-image:linear-gradient(to right,var(--ad) 50%,transparent 50%);
+    background-size:20px 100%;
+}
+.cas .wall .cren {
+    background-image:linear-gradient(to right,var(--am) 50%,transparent 50%);
+}
+.kc {
+    position:absolute;
+    bottom:calc(35vh - 50px);
+    left:50%;
+    transform:translateX(-50%);
+    width:500px;
+    height:260px;
+    z-index:1;
+    transform-origin:center bottom;
+}
+.sg {
+    position:absolute;
+    bottom:20px;
+    left:50%;
+    transform:translateX(-50%);
+    width:360px;
+    height:25px;
+    background:var(--shad);
+    border-radius:50%;
+    animation:sp 2.6s infinite ease-in-out;
+}
+.k {
+    position:absolute;
+    bottom:30px;
+    width:160px;
+    height:220px;
+    z-index:2;
+}
+.kl {
+    left:80px;
+    animation:ll 2.6s infinite ease-in-out;
+}
+.kr {
+    right:80px;
+    transform:scaleX(-1);
+    animation:lr 2.6s infinite ease-in-out;
+}
+.leg {
+    position:absolute;
+    bottom:0;
+    width:22px;
+    height:70px;
+    background:var(--ad);
+    border-radius:11px 11px 0 0;
+    transform-origin:top center;
+}
+.llg {
+    left:55px;
+    z-index:1;
+    background:#334155;
+}
+.rlg {
+    left:80px;
+    z-index:1;
+}
+.foot {
+    position:absolute;
+    bottom:0;
+    left:-8px;
+    width:38px;
+    height:16px;
+    background:var(--am);
+    border-radius:8px 15px 0 0;
+    border:2px solid var(--ad);
+}
+.body {
+    position:absolute;
+    bottom:55px;
+    left:50%;
+    transform:translateX(-50%);
+    width:76px;
+    height:95px;
+    background:var(--am);
+    border-radius:25px 30px 15px 15px;
+    z-index:2;
+    overflow:hidden;
+    border:2px solid var(--ad);
+}
+.tunic {
+    position:absolute;
+    bottom:0;
+    left:0;
+    width:100%;
+    height:40px;
+    border-top:2px solid var(--ad);
+}
+.kl .tunic {
+    background:var(--blue);
+}
+.kr .tunic {
+    background:var(--red);
+}
+.cp {
+    position:absolute;
+    top:8px;
+    right:-2px;
+    width:45px;
+    height:55px;
+    background:var(--al);
+    border-radius:8px 15px 15px 8px;
+    border-bottom:2px solid var(--ad);
+    border-left:2px solid var(--ad);
+}
+.belt {
+    position:absolute;
+    bottom:35px;
+    left:0;
+    width:100%;
+    height:12px;
+    background:var(--hilt);
+    border-top:2px solid var(--ad);
+    border-bottom:2px solid var(--ad);
+}
+.bb {
+    position:absolute;
+    top:-2px;
+    right:15px;
+    width:12px;
+    height:12px;
+    background:var(--guard);
+    border-radius:2px;
+    border:2px solid var(--ad);
+}
+.head {
+    position:absolute;
+    bottom:145px;
+    left:50%;
+    transform:translateX(-50%);
+    width:54px;
+    height:64px;
+    z-index:3;
+}
+.helm {
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:var(--am);
+    border-radius:25px 30px 10px 10px;
+    border:2px solid var(--ad);
+}
+.hp {
+    position:absolute;
+    top:-24px;
+    left:50%;
+    transform:translateX(-50%);
+    width:22px;
+    height:26px;
+    border-radius:11px 11px 0 0;
+    border:2px solid var(--ad);
+    border-bottom:none;
+}
+.kl .hp {
+    background:var(--blue);
+}
+.kr .hp {
+    background:var(--red);
+}
+.vis {
+    position:absolute;
+    top:18px;
+    right:-6px;
+    width:32px;
+    height:30px;
+    background:var(--al);
+    border-radius:6px 14px 14px 6px;
+    border:2px solid var(--ad);
+    box-shadow:inset -2px -2px 0 rgba(0,0,0,0.1);
+}
+.es {
+    position:absolute;
+    top:8px;
+    right:4px;
+    width:16px;
+    height:6px;
+    background:var(--v);
+    border-radius:3px;
+}
+.arm {
+    position:absolute;
+    bottom:60px;
+    width:24px;
+    height:80px;
+    background:var(--am);
+    border-radius:12px;
+    transform-origin:12px 12px;
+    border:2px solid var(--ad);
+}
+.ra {
+    z-index:4;
+}
+.ba {
+    left:70px;
+    background:var(--ad);
+    z-index:1;
+    transform:rotate(-40deg);
+}
+.sp {
+    position:absolute;
+    top:-6px;
+    left:-6px;
+    width:32px;
+    height:32px;
+    background:var(--al);
+    border-radius:50%;
+    border:2px solid var(--ad);
+}
+.shd {
+    position:absolute;
+    top:30px;
+    left:15px;
+    width:40px;
+    height:55px;
+    background:var(--al);
+    border-radius:5px 5px 25px 25px;
+    border:4px solid;
+    box-shadow:inset -3px 0 0 rgba(0,0,0,0.1);
+}
+.kl .shd {
+    border-color:var(--blue);
+}
+.kr .shd {
+    border-color:var(--red);
+}
+.sw {
+    position:absolute;
+    top:75px;
+    left:2px;
+    width:20px;
+    height:130px;
+    transform-origin:10px 5px;
+    z-index:-1;
+}
+.kl .sw {
+    transform:rotate(80deg);
+}
+.kr .sw {
+    transform:rotate(50deg);
+}
+.hlt {
+    position:absolute;
+    top:0;
+    left:6px;
+    width:8px;
+    height:20px;
+    background:var(--hilt);
+    border-radius:4px;
+    border:2px solid var(--ad);
+}
+.pom {
+    position:absolute;
+    top:18px;
+    left:4px;
+    width:12px;
+    height:12px;
+    background:var(--guard);
+    border-radius:50%;
+    border:2px solid var(--ad);
+}
+.cg {
+    position:absolute;
+    top:-4px;
+    left:-4px;
+    width:28px;
+    height:8px;
+    background:var(--guard);
+    border-radius:4px;
+    border:2px solid var(--ad);
+}
+.bld {
+    position:absolute;
+    top:-90px;
+    left:4px;
+    width:12px;
+    height:90px;
+    background:var(--blade);
+    border-radius:6px 6px 0 0;
+    border:2px solid var(--ad);
+    border-bottom:none;
+    box-shadow:inset -3px 0 0 rgba(0,0,0,0.1);
+}
+.kl .ra {
+    left:80px;
+    animation:swl 2.6s infinite ease-in-out;
+}
+.kr .ra {
+    left:80px;
+    animation:swr 2.6s infinite ease-in-out;
+    animation-delay:0.1s;
+}
+.kl .ba {
+    animation:shl 2.6s infinite ease-in-out;
+}
+.kr .ba {
+    animation:shr 2.6s infinite ease-in-out;
+}
+.kl .body {
+    animation:bl 2.6s infinite ease-in-out;
+}
+.kr .body {
+    animation:br 2.6s infinite ease-in-out;
+}
+.kl .head {
+    animation:hl 2.6s infinite ease-in-out;
+}
+.kr .head {
+    animation:hr 2.6s infinite ease-in-out;
+}
+.kl .llg {
+    animation:lbal 2.6s infinite ease-in-out;
+}
+.kl .rlg {
+    animation:lfrl 2.6s infinite ease-in-out;
+}
+.kr .llg {
+    animation:lbar 2.6s infinite ease-in-out;
+}
+.kr .rlg {
+    animation:lfrr 2.6s infinite ease-in-out;
+}
+@keyframes ll {
+    0%,40%,50%,90%,100% {
+        transform:translateX(0);
+    }
+    10% {
+        transform:translateX(-15px);
+    }
+    20%,25% {
+        transform:translateX(45px);
+    }
+    60% {
+        transform:translateX(5px);
+    }
+    70%,75% {
+        transform:translateX(-10px);
+    }
+}
+@keyframes lr {
+    0%,40%,50%,90%,100% {
+        transform:scaleX(-1) translateX(0);
+    }
+    10% {
+        transform:scaleX(-1) translateX(5px);
+    }
+    20%,25% {
+        transform:scaleX(-1) translateX(-10px);
+    }
+    60% {
+        transform:scaleX(-1) translateX(-15px);
+    }
+    70%,75% {
+        transform:scaleX(-1) translateX(45px);
+    }
+}
+@keyframes swl {
+    0%,40%,50%,90%,100% {
+        transform:rotate(-20deg);
+    }
+    10% {
+        transform:rotate(-160deg);
+    }
+    20%,25% {
+        transform:rotate(-35deg);
+    }
+    60% {
+        transform:rotate(-40deg);
+    }
+    70%,75% {
+        transform:rotate(-85deg);
+    }
+}
+/* Removed translateY to fix dismemberment */
+@keyframes swr {
+    0%,40%,50%,90%,100% {
+        transform:rotate(-20deg);
+    }
+    10% {
+        transform:rotate(-40deg);
+    }
+    20%,25% {
+        transform:rotate(-85deg);
+    }
+    60% {
+        transform:rotate(-160deg);
+    }
+    70%,75% {
+        transform:rotate(-35deg);
+    }
+}
+@keyframes shl {
+    0%,40%,50%,90%,100% {
+        transform:rotate(-40deg);
+    }
+    10% {
+        transform:rotate(-20deg);
+    }
+    20%,25% {
+        transform:rotate(-60deg);
+    }
+    60% {
+        transform:rotate(-40deg);
+    }
+    70%,75% {
+        transform:rotate(-80deg);
+    }
+}
+@keyframes shr {
+    0%,40%,50%,90%,100% {
+        transform:rotate(-40deg);
+    }
+    10% {
+        transform:rotate(-40deg);
+    }
+    20%,25% {
+        transform:rotate(-80deg);
+    }
+    60% {
+        transform:rotate(-20deg);
+    }
+    70%,75% {
+        transform:rotate(-60deg);
+    }
+}
+@keyframes bl {
+    0%,40%,50%,90%,100% {
+        transform:translateX(-50%) rotate(0deg);
+    }
+    10% {
+        transform:translateX(-50%) rotate(-5deg);
+    }
+    20%,25% {
+        transform:translateX(-50%) rotate(10deg);
+    }
+    60% {
+        transform:translateX(-50%) rotate(2deg);
+    }
+    70%,75% {
+        transform:translateX(-50%) rotate(-7deg);
+    }
+}
+@keyframes br {
+    0%,40%,50%,90%,100% {
+        transform:translateX(-50%) rotate(0deg);
+    }
+    10% {
+        transform:translateX(-50%) rotate(2deg);
+    }
+    20%,25% {
+        transform:translateX(-50%) rotate(-7deg);
+    }
+    60% {
+        transform:translateX(-50%) rotate(-5deg);
+    }
+    70%,75% {
+        transform:translateX(-50%) rotate(10deg);
+    }
+}
+@keyframes hl {
+    0%,40%,50%,90%,100% {
+        transform:translateX(-50%) rotate(0deg);
+    }
+    10% {
+        transform:translateX(-50%) rotate(-10deg);
+    }
+    20%,25% {
+        transform:translateX(-50%) rotate(15deg);
+    }
+    60% {
+        transform:translateX(-50%) rotate(5deg);
+    }
+    70%,75% {
+        transform:translateX(-50%) rotate(-15deg);
+    }
+}
+@keyframes hr {
+    0%,40%,50%,90%,100% {
+        transform:translateX(-50%) rotate(0deg);
+    }
+    10% {
+        transform:translateX(-50%) rotate(5deg);
+    }
+    20%,25% {
+        transform:translateX(-50%) rotate(-15deg);
+    }
+    60% {
+        transform:translateX(-50%) rotate(-10deg);
+    }
+    70%,75% {
+        transform:translateX(-50%) rotate(15deg);
+    }
+}
+@keyframes lbal {
+    0%,40%,50%,90%,100% {
+        transform:rotate(0deg);
+    }
+    10% {
+        transform:rotate(-5deg);
+    }
+    20%,25% {
+        transform:rotate(25deg);
+    }
+    60% {
+        transform:rotate(0deg);
+    }
+    70%,75% {
+        transform:rotate(-10deg);
+    }
+}
+@keyframes lfrl {
+    0%,40%,50%,90%,100% {
+        transform:rotate(0deg);
+    }
+    10% {
+        transform:rotate(5deg);
+    }
+    20%,25% {
+        transform:rotate(-25deg);
+    }
+    60% {
+        transform:rotate(0deg);
+    }
+    70%,75% {
+        transform:rotate(10deg);
+    }
+}
+@keyframes lbar {
+    0%,40%,50%,90%,100% {
+        transform:rotate(0deg);
+    }
+    10% {
+        transform:rotate(0deg);
+    }
+    20%,25% {
+        transform:rotate(-10deg);
+    }
+    60% {
+        transform:rotate(-5deg);
+    }
+    70%,75% {
+        transform:rotate(25deg);
+    }
+}
+@keyframes lfrr {
+    0%,40%,50%,90%,100% {
+        transform:rotate(0deg);
+    }
+    10% {
+        transform:rotate(0deg);
+    }
+    20%,25% {
+        transform:rotate(10deg);
+    }
+    60% {
+        transform:rotate(5deg);
+    }
+    70%,75% {
+        transform:rotate(-25deg);
+    }
+}
+@keyframes sp {
+    0%,40%,50%,90%,100% {
+        width:360px;
+        transform:translateX(-50%) scaleY(1);
+        opacity:0.9;
+    }
+    20%,25%,70%,75% {
+        width:440px;
+        transform:translateX(-50%) scaleY(0.8);
+        opacity:0.6;
+    }
+}
+@media(max-width:600px) {
+    .kc,.cas {
+        transform:translateX(-50%) scale(0.75);
+    }
+}
+@media(max-width:400px) {
+    .kc,.cas {
+        transform:translateX(-50%) scale(0.6);
+    }
+}
+@media(max-height:500px) {
+    .kc,.cas {
+        transform:translateX(-50%) scale(0.5);
+    }
+}
+.ce {
+    position:absolute;
+    bottom:160px;
+    width:30px;
+    height:30px;
+    background:var(--guard);
+    border-radius:50%;
+    transform:translate(-50%,50%) scale(0);
+    z-index:10;
+    box-shadow:0 0 15px var(--guard),0 0 30px #FFF;
+    opacity:0;
+    pointer-events:none;
+}
+.ce::before,.ce::after {
+    content:'';
+    position:absolute;
+    top:50%;
+    left:50%;
+    background:#FFF;
+    transform:translate(-50%,-50%);
+    border-radius:2px;
+}
+.ce::before {
+    width:70px;
+    height:6px;
+}
+.ce::after {
+    width:6px;
+    height:70px;
+}
+.cel {
+    left:55%;
+    animation:cla 2.6s infinite ease-out;
+}
+.cer {
+    left:45%;
+    animation:cra 2.6s infinite ease-out;
+}
+@keyframes cla {
+    0%,19%,26%,100% {
+        transform:translate(-50%,50%) scale(0) rotate(45deg);
+        opacity:0;
+    }
+    20% {
+        transform:translate(-50%,50%) scale(1.2) rotate(45deg);
+        opacity:1;
+    }
+    23% {
+        transform:translate(-50%,50%) scale(0.8) rotate(45deg);
+        opacity:0.8;
+    }
+}
+@keyframes cra {
+    0%,69%,76%,100% {
+        transform:translate(-50%,50%) scale(0) rotate(15deg);
+        opacity:0;
+    }
+    70% {
+        transform:translate(-50%,50%) scale(1.2) rotate(15deg);
+        opacity:1;
+    }
+    73% {
+        transform:translate(-50%,50%) scale(0.8) rotate(15deg);
+        opacity:0.8;
+    }
+}
+.t404 {
+    position:absolute;
+    font:900 14rem Impact,sans-serif;
+    color:rgba(255,255,255,0.4);
+    text-transform:uppercase;
+    letter-spacing:-5px;
+    bottom:20px;
+    left:50%;
+    z-index:0;
+    opacity:0;
+    pointer-events:none;
+}
+.text-404  {
+    position: absolute;
+    bottom: 200px;
+    left: 50%;
+    transform: translateX(-50%);
+    font: 900 12rem Impact, sans-serif;
+    color: rgba(255, 255, 255, 0.7);
+    text-transform: uppercase;
+    letter-spacing: -5px;
+    z-index: 0;
+    opacity: 0;
+    pointer-events: none;
+    text-shadow: 0 0 20px #fff, 0 0 40px #fef08a, 4px 4px 0 rgba(0,0,0,0.3);
+    animation: pop-404 2.6s infinite cubic-bezier(0.1, 0.8, 0.2, 1);
+    transform-origin: center bottom;
+}
+@keyframes pop-404  {
+    0%, 15%, 45%, 65%, 95%, 100%  {
+        opacity: 0;
+        transform: translateX(-50%) scale(0.5);
+        filter: blur(20px);
+    }
+    18%  {
+        opacity: 0;
+        transform: translateX(-50%) scale(1.5);
+        filter: blur(5px);
+    }
+    20%  {
+        opacity: 1;
+        transform: translateX(-50%) scale(1) rotate(-5deg);
+        filter: blur(0);
+    }
+    35%  {
+        opacity: 0.8;
+        transform: translateX(-50%) scale(1.05) rotate(-3deg);
+        filter: blur(0);
+    }
+    40%  {
+        opacity: 0;
+        transform: translateX(-50%) scale(1.1) rotate(0deg);
+        filter: blur(10px);
+    }
+    68%  {
+        opacity: 0;
+        transform: translateX(-50%) scale(1.5);
+        filter: blur(5px);
+    }
+    70%  {
+        opacity: 1;
+        transform: translateX(-50%) scale(1) rotate(5deg);
+        filter: blur(0);
+    }
+    85%  {
+        opacity: 0.8;
+        transform: translateX(-50%) scale(1.05) rotate(3deg);
+        filter: blur(0);
+    }
+    90%  {
+        opacity: 0;
+        transform: translateX(-50%) scale(1.1) rotate(0deg);
+        filter: blur(10px);
+    }
+}
+40.0% {
+    opacity:1;
+    transform:translateX(-50%) translateY(0) scale(1.1) rotate(-5deg);
+    filter:blur(0);
+}
+41.66% {
+    opacity:0.5;
+    transform:translateX(-50%) translateY(-10px) scale(1) rotate(-3deg);
+    filter:blur(2px);
+}
+43.33% {
+    opacity:0;
+    transform:translateX(-50%) translateY(-20px) scale(1.2) rotate(0deg);
+    filter:blur(20px);
+}
+90.0% {
+    opacity:1;
+    transform:translateX(-50%) translateY(0) scale(1.1) rotate(5deg);
+    filter:blur(0);
+}
+91.66% {
+    opacity:0.5;
+    transform:translateX(-50%) translateY(-10px) scale(1) rotate(3deg);
+    filter:blur(2px);
+}
+93.33% {
+    opacity:0;
+    transform:translateX(-50%) translateY(-20px) scale(1.2) rotate(0deg);
+    filter:blur(20px);
+}
+}
+70% {
+    opacity:1;
+    transform:translateX(-50%) translateY(0) scale(1.1) rotate(5deg);
+    filter:blur(0);
+}
+75% {
+    opacity:0.5;
+    transform:translateX(-50%) translateY(-10px) scale(1) rotate(3deg);
+    filter:blur(2px);
+}
+80% {
+    opacity:0;
+    transform:translateX(-50%) translateY(-20px) scale(1.2) rotate(0deg);
+    filter:blur(20px);
+}
+}
